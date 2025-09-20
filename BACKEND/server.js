@@ -28,7 +28,7 @@ app.use("/uploads", express.static('uploads'));
 
 app.use("/api/landscape", landscapeRoute);
 app.use("/api/progress", progressRoute);
-app.use("/api/customer", customerRoute);
+app.use("/api/customers", customerRoute);
 app.use("/api/landscaper", landscaperRoute);
 
 app.listen(PORT, () => {
