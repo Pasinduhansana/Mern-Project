@@ -7,7 +7,7 @@ const Navbar = () => {
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
 
-
+  const isMaintenance = user?.role === 'maintenance';
 
   const handleLogout = () => {
     logout();
@@ -45,9 +45,31 @@ const Navbar = () => {
                       Customer Progress
                     </Link>
                   </li>
+                
                 </>
               )}
               
+
+              {/* Conditional rendering based on role */}
+                {isAuthenticated && (
+                  <>
+                    {isMaintenance ? (
+                      <li>
+                        <Link to="/maintenance" className="hover:text-primary transition-colors">
+                          Maintenance
+                        </Link>
+                      </li>
+                    ) : (
+                      <li>
+                        <Link to="/orders" className="hover:text-primary transition-colors">
+                          My Orders
+                        </Link>
+                      </li>
+                    )}
+                  </>
+                )}
+                
+
               {/* Authentication Links */}
               {isAuthenticated ? (
                 // Show Profile Dropdown when AUTHENTICATED

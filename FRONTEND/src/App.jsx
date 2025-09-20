@@ -14,15 +14,18 @@ import Register from "./pages/auth/Register";
 import UserProfile from "./pages/auth/UserProfile";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import CustomerManagement from "./pages/admin/CustomerManagement";
+import MaintenancePage from './pages/MaintenancePage';
+import OrdersPage from './pages/OrdersPage';
 import { Toaster } from "react-hot-toast";
 import axios from "axios";
 
 
 export const App = () => {
   const location = useLocation();
-  
+
   const authRoutes = ['/login', '/register', '/forgot-password'];
   const hideNavbar = authRoutes.includes(location.pathname);
+
 
   return (
     <AuthProvider>
@@ -36,6 +39,8 @@ export const App = () => {
         <Route path="/updateprogress/:id" element={<UpdateProgressPage />} />
         <Route path="/createprogress" element={<CreateProgressPage />} />
         <Route path="/addprogress" element={<AddProgressPage />} />
+        <Route path="/maintenance" element={<MaintenancePage />} />
+        <Route path="/orders" element={<OrdersPage />} />
         
         {/* Auth Routes */}
         <Route path="/login" element={<Login />} />
